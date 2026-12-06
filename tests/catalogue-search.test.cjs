@@ -72,3 +72,15 @@ test('individual product routes preserve the existing SEO slug format and remain
   assert.equal(search.productPath(product),expected);
  }
 });
+
+test('cable gland search excludes other termination products and partial-word aliases',()=>{
+ const gland={id:'G1',name:'Brass cable gland',category:'Cable Termination',size:'M20'};
+ const lug={id:'L1',name:'Copper cable lug',category:'Cable Termination',size:'16 sqmm'};
+ const ferrule={id:'F1',name:'SS sanitary ferrule',category:'Cable Termination',size:'25 mm'};
+ for(const q of ['cable gland','cable gland M20','I need cable gland Mumbai'])assert.ok(search.matchesProduct(gland,q),q);
+ for(const p of [lug,ferrule])assert.equal(search.matchesProduct(p,'cable gland'),false,p.name);
+ assert.equal(search.matchesProduct({name:'Inspection cover',size:'Standard'},'single pole'),false);
+ const matches=products.filter(p=>search.matchesProduct(p,'cable gland'));
+ assert.ok(matches.length>0);
+ assert.ok(matches.every(p=>/gland/i.test([p.name,p.group,p.description,p.specification,p.specifications].filter(Boolean).join(' '))));
+});

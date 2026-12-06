@@ -29,7 +29,7 @@
  ];
  const categorySynonyms={
   'Cable Management':'cable tray cable support trunking',
-  'Cable Termination':'cable gland lug ferrule termination accessories',
+  'Cable Termination':'cable termination accessories',
   'Conduit and Accessories':'conduit pipe electrical accessories fittings',
   'Control and Automation':'control automation electrical controls',
   'Earthing and Lightning':'earthing grounding lightning protection',
@@ -60,7 +60,9 @@
    product.description,product.hsn,product.hsnCode,product.HSN
   ].flatMap(values);
   const base=normalize(fields.join(' '));
-  const aliases=synonymGroups.filter(group=>group.some(term=>base.includes(normalize(term)))).flat();
+  // Match whole phrases: short aliases such as SP must not match "specification".
+  const padded=` ${base} `;
+  const aliases=synonymGroups.filter(group=>group.some(term=>padded.includes(` ${normalize(term)} `))).flat();
   return normalize([...fields,...aliases,categorySynonyms[product.category]||''].join(' '));
  }
  const enquiryStop=new Set('i we need required requirement requirements want please kindly plz pls quote quotation enquiry inquiry price prices rate rates mrp cost show tell me what is are the a an for in near nearby at to and with my your our have available availability stock mumbai mumbra thane kausa sion borivali dahisar andheri malad goregaon bandra kurla mulund vashi navi mira bhayandar kalyan dombivli panvel bhiwandi ka ki ke hai kya chahiye chaiye mujhe do dena dikhao batao bhejo qty quantity'.split(' '));

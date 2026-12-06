@@ -19,10 +19,10 @@ test('staging and production SEO modes preserve public routes and exclude privat
   const home=fs.readFileSync(path.join(output,'index.html'),'utf8');
   const business=JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'][0];
   assert.equal(business['@type'],'LocalBusiness');
-  assert.equal(business.address.streetAddress,'Shop No. 02, Ibrahim Hight, Mannat Banglow, Khardi Road');
-  assert.equal(business.address.postalCode,'421204');
-  assert.match(home,/<address>[^<]*Khardi Road/);
-  assert.match(require('../public/company.json').address,/Sion West/,'Registered billing address remains separate');
+  assert.equal(business.address.streetAddress,'Ground Floor, A-85, Naik Nagar, Lal Bahadur Shastri Marg, Near Kadri Masjid, Sion West');
+  assert.equal(business.address.postalCode,'400022');
+  assert.match(home,/<address>[^<]*Sion West/);
+  assert.match(require('../public/company.json').address,/Sion West/,'Registered and office addresses remain in Sion');
   assert.ok(!sitemap.includes('/civil-labour/'));
   assert.doesNotMatch(home,/civil work|civil labour/i);
   const plumber=fs.readFileSync(path.join(output,'hire-technicians-labour/plumber/index.html'),'utf8');

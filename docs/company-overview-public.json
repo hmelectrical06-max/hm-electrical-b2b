@@ -1,7 +1,9 @@
 {
   "file": "downloads/HM-ELECTRICAL-Company-Overview-2026.pdf",
-  "sha256": "8833ea6a698d718482ab358756fe30ba54ccbfd1630f8ef95e1c345b2383d719",
+  "sha256": "85bb65ae66113d26cd35de2c0d8293a374eb8491f20845ddc60589bf91b2e3ad",
   "publicPageCount": 2,
-  "approval": "Owner authorised removing all civil public offerings and using the current Khardi Road operating address on 11 November 2026.",
-  "privacyReview": "Freshly generated 2-page public overview reviewed on 11 November 2026. Only public business introduction, current six trades, operating contact and company-owned links. No bank data, registration scans, employee personal records, embedded source objects or attachments."
+  "approval": "Owner instructed on 06 December 2026 to fix website issues and retain the Sion West address everywhere. No civil public offerings added.",
+  "privacyReview": "Both pages of the updated public overview visually reviewed on 06 December 2026. Business introduction, services, Sion office contact and company-owned links only. No registration scans, bank details or employee personal records.",
+  "reviewedAt": "2026-12-06",
+  "addressReview": "Owner requested Sion West business address across profiles. Public overview contains business contact and service information only; both pages visually reviewed."
 }
